@@ -1,5 +1,3 @@
-## Welcome to Hultrix
-
 Hultrix represents a new era in operating systems, designed to meet the demands of modern computing while embracing the values of open-source collaboration and innovation. As we stand on the shoulders of giants like Linux and Unix, Hultrix aims to push the boundaries further, creating a robust, secure, and user-friendly environment for developers, businesses, and everyday users.
 
 ## Vision
