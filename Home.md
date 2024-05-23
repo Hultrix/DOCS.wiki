@@ -21,7 +21,7 @@ Our primary goals with Hultrix include:
 
 ## Innovation Over Fragmentation
 
-We recognize that innovation can sometimes be mistaken for fragmentation. However, we firmly believe that introducing new ideas and improvements is essential for progress. Hultrix strives to innovate responsibly, ensuring compatibility and interoperability while advancing the state of the art.
+We recognize that innovation can sometimes be mistaken for fragmentation. However, we firmly believe that introducing new ideas and improvements is essential for progress. 
 
 ## Contribution and Participation
 
