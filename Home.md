@@ -41,7 +41,3 @@ Join the Hultrix community and be part of an exciting journey towards building t
 We would like to extend our gratitude to the open-source community and the numerous projects that have inspired and supported Hultrix. Your contributions and dedication are the foundation upon which we build.
 
 Thank you for being a part of Hultrix. Let's innovate, collaborate, and create a better future together.
-
----
-
-This forward page introduces Hultrix, outlines its vision, goals, and values, and invites the community to participate and contribute to the project.
