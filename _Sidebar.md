@@ -3,7 +3,7 @@
    - [Target Architectures](Target-Architectures)
    - [Prerequisites](Prerequisites)
    - [Hultrix and Standards](Hultrix-and-Standards)
-   - [Rationale for Hultrix, C++ and Package Selection](Rationale-for-Hultrix,-C-and-Package-Selection)
+   - [Rationale for Hultrix, C, C++ and Package Selection](Rationale-for-Hultrix,-C-and-Package-Selection)
    - [Depreciation](Depreciation)
    - [Structure](Structure)
    - [Errata and Security Advisories](Errata-and-Security-Advisories)
