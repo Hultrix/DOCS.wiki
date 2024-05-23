@@ -6,7 +6,7 @@ Prerequisites are determined by the areas in which you wish to participate, but 
 
 - **C#**: This is our general-purpose language, suitable for everything from system development, CLI/GUI programming, and games, to web development and IoT.
 
-- **Python Java, and Node.js**: These languages have extremely large user bases, making it crucial to support them through bindings. This allows our SDK to be accessible to a wide range of developers and projects.
+- **Python, Java, and Node.js**: These languages have extremely large user bases, making it crucial to support them through bindings. This allows our SDK to be accessible to a wide range of developers and projects.
 
 Overall, proficiency in these languages will equip you with the necessary skills to work with our SDK and the various libraries and tools we utilize.
 
