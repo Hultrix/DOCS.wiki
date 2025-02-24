@@ -1,1 +1,0 @@
-Projects created by Hultrix primarily target users transitioning from other operating systems, such as Windows, macOS, Tizen, Android, iOS, and a minority of Linux users. Our goal is to bring these users into the fold by innovating and offering new approaches.
