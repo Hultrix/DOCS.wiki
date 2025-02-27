@@ -1,5 +1,3 @@
-# Tutorial: Building an SRPM and RPM for zlib on Fedora
-
 This tutorial guides you through creating a Source RPM (SRPM) and binary RPM for `zlib`, a popular compression library, on a Fedora system. By the end, you’ll have packaged `zlib` version 1.3.1 into installable RPMs, including runtime and development files.
 
 ## Prerequisites
