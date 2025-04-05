@@ -1,6 +1,6 @@
 ## Overview
 
-This document details the implementation of the Custom Filesystem Hierarchy Standard (CFHS) on a fresh Linux From Scratch (LFS) build, using Btrfs subvolumes as the primary structure and optionally integrating Btrfs’s built-in RAID for enhanced reliability and performance. CFHS redefines the traditional Linux filesystem for security, maintainability, and user experience, and Btrfs subvolumes replace physical partitions with dynamic, flexible namespaces. RAID adds an optional layer of redundancy or speed, making this a "killer" setup for a new install on an NVMe system with 16GB RAM.
+This document details the implementation of the Custom Filesystem Hierarchy Standard (CFHS) on a fresh Hultrix build, using Btrfs subvolumes as the primary structure and optionally integrating Btrfs’s built-in RAID for enhanced reliability and performance. CFHS redefines the traditional Linux filesystem for security, maintainability, and user experience, and Btrfs subvolumes replace physical partitions with dynamic, flexible namespaces. RAID adds an optional layer of redundancy or speed, making this a "killer" setup for a new install on an NVMe system with 16GB RAM.
 
 ### CFHS Goals
 - **Security**: Isolate system files in a read-only `/system`.
@@ -8,7 +8,7 @@ This document details the implementation of the Custom Filesystem Hierarchy Stan
 - **User Experience**: Enable experimentation with dynamic layouts and tagged files.
 
 ### Why Btrfs?
-Btrfs offers subvolumes, snapshots, compression, and RAID, aligning perfectly with CFHS’s vision. Subvolumes provide flexibility without repartitioning, while RAID (optional) enhances resilience—ideal for a custom LFS build.
+Btrfs offers subvolumes, snapshots, compression, and RAID, aligning perfectly with CFHS’s vision. Subvolumes provide flexibility without repartitioning, while RAID (optional) enhances resilience—ideal for a custom Hultrix build.
 
 ## System Requirements
 - **Hardware**: NVMe drive (e.g., `/dev/nvme0n1`), 16GB RAM; optional second NVMe (e.g., `/dev/nvme1n1`) for RAID.
@@ -91,7 +91,7 @@ Btrfs powers CFHS with these killer features:
    - **Benefit**: Integrity checking.
    - **CFHS Use**: Protect `/system`.
 
-## LFS Installation with CFHS and Btrfs
+## Hultrix Installation with CFHS and Btrfs
 
 ### Step 1: Partitioning
 From a live USB (e.g., Fedora Live):
@@ -136,52 +136,52 @@ mkfs.btrfs -d raid1 -m raid1 /dev/nvme0n1p3 /dev/nvme1n1p1  # RAID 1 default
 ### Step 2: Create Subvolumes
 #### Base
 ```bash
-mount /dev/nvme0n1p3 /mnt/lfs
-btrfs subvolume create /mnt/lfs/system
-btrfs subvolume create /mnt/lfs/apps
-btrfs subvolume create /mnt/lfs/home
-btrfs subvolume create /mnt/lfs/net
+mount /dev/nvme0n1p3 /mnt/cfhs
+btrfs subvolume create /mnt/cfhs/system
+btrfs subvolume create /mnt/cfhs/apps
+btrfs subvolume create /mnt/cfhs/home
+btrfs subvolume create /mnt/cfhs/net
 umount /mnt/lfs
 ```
 
 #### RAID Option
 ```bash
-mount /dev/nvme0n1p3 /mnt/lfs  # RAID array mounts via either device
-btrfs subvolume create /mnt/lfs/system
-btrfs subvolume create /mnt/lfs/apps
-btrfs subvolume create /mnt/lfs/home
-btrfs subvolume create /mnt/lfs/net
-umount /mnt/lfs
+mount /dev/nvme0n1p3 /mnt/cfhs  # RAID array mounts via either device
+btrfs subvolume create /mnt/cfhs/system
+btrfs subvolume create /mnt/cfhs/apps
+btrfs subvolume create /mnt/cfhs/home
+btrfs subvolume create /mnt/cfhs/net
+umount /mnt/cfhs
 ```
 
 ### Step 3: Mount for LFS Build
 #### Base
 ```bash
-mount -o subvol=system /dev/nvme0n1p3 /mnt/lfs
-mkdir /mnt/lfs/apps /mnt/lfs/home /mnt/lfs/net
-mount -o subvol=apps /dev/nvme0n1p3 /mnt/lfs/apps
-mount -o subvol=home /dev/nvme0n1p3 /mnt/lfs/home
-mount -o subvol=net /dev/nvme0n1p3 /mnt/lfs/net
-mkdir -p /mnt/lfs/boot /mnt/lfs/system/boot/efi
-mount /dev/nvme0n1p2 /mnt/lfs/boot
-mount /dev/nvme0n1p1 /mnt/lfs/system/boot/efi
+mount -o subvol=system /dev/nvme0n1p3 /mnt/cfhs
+mkdir /mnt/cfhs/apps /mnt/cfhs/home /mnt/cfhs/net
+mount -o subvol=apps /dev/nvme0n1p3 /mnt/cfhs/apps
+mount -o subvol=home /dev/nvme0n1p3 /mnt/cfhs/home
+mount -o subvol=net /dev/nvme0n1p3 /mnt/cfhs/net
+mkdir -p /mnt/lfs/boot /mnt/cfhs/system/boot/efi
+mount /dev/nvme0n1p2 /mnt/cfhs/boot
+mount /dev/nvme0n1p1 /mnt/cfhs/system/boot/efi
 ```
 
 #### RAID Option
 Same as Base, using `/dev/nvme0n1p3` (RAID array auto-detected).
 
-### Step 4: LFS Build (Chapters 5-8)
-- **Chapter 6**: Build temporary tools into `/mnt/lfs/tools`.
-- **Chapter 7**: Chroot into `/mnt/lfs`.
+### Step 4: Hultrix Build (Chapters 5-8)
+- **Chapter 6**: Build temporary tools into `/mnt/cfhs/tools`.
+- **Chapter 7**: Chroot into `/mnt/cfhs`.
 - **Chapter 8**:
   - Core utils to `/system/bin`, `/system/lib`:
     ```bash
-    make install DESTDIR=/mnt/lfs/system
+    make install DESTDIR=/mnt/cfhs/system
     ```
   - Apps to `/apps`:
     ```bash
     ./configure --prefix=/apps
-    make install DESTDIR=/mnt/lfs
+    make install DESTDIR=/mnt/cfhs
     ```
 
 ### Step 5: Configure System
