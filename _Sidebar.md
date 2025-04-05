@@ -10,7 +10,7 @@
 2. [Preparing for the Build](Preparing-for-the-Build)
    - [Host System Requirements](#)
    - [Building Hultrix in Stages](#)
-   - [Creating a New Partition](#)
+   - [Creating a New Partition](creating-a-new-partition)
    - [Creating a File system on the Partition](#)
    - [Setting the $Hultrix Variable](#)
    - [Mounting the New Partition](#)
