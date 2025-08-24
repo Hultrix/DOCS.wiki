@@ -268,28 +268,3 @@ grub-mkconfig -o /boot/grub/grub.cfg
 btrfs subvolume list /
 btrfs filesystem df /  # Check RAID status
 ```
-
-## Patching the Linux Kernel
-```bash
---- /tmp/linux_orig/linux-6.16.3/init/main.c	2025-08-23 07:49:42.000000000 -0700
-+++ /home/stevenstarr/Github/OS/linux-6.16.3/init/main.c	2025-08-24 03:40:08.934492090 -0700
-@@ -1527,14 +1527,12 @@
- 			return 0;
- 	}
- 
--	if (!try_to_run_init_process("/sbin/init") ||
--	    !try_to_run_init_process("/etc/init") ||
--	    !try_to_run_init_process("/bin/init") ||
--	    !try_to_run_init_process("/bin/sh"))
-+	/* CFHS: hard-code init path */
-+	if (!try_to_run_init_process("/system/init"))
- 		return 0;
- 
--	panic("No working init found.  Try passing init= option to kernel. "
--	      "See Linux Documentation/admin-guide/init.rst for guidance.");
-+	pr_err("No working /system/init found!\n");
-+	return -ENOENT;
- }
- 
- /* Open /dev/console, for stdin/stdout/stderr, this should never fail */
-```
