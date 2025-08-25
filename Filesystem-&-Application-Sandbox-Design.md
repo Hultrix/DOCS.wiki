@@ -210,9 +210,3 @@ BloxelMorph OS defines a new approach to Linux:
 * Caching in `/tmp` for fast startup
 * LXC + seccomp for robust isolation
 
-This design is not just “like Flatpak” — it is **cleaner, more integrated, and more secure**, because sandboxing and app format are built directly into the filesystem hierarchy.
-
----
-
-👉 Do you want me to also draft an **Android-style stack diagram** (Kernel → /system → /apps → /srv → User layer) so you can show how everything layers, similar to the `android-stack.png` you mentioned earlier?
-
